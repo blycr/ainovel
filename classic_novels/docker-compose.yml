@@ -1,0 +1,13 @@
+version: '3.8'
+services:
+  classic-novels:
+    build: .
+    container_name: classic-novels
+    restart: always
+    ports:
+      - "3000:3000"
+    volumes:
+      # Mount the parent directory containing the novels to /data
+      - ../:/data
+    environment:
+      - NOVELS_DIR=/data
