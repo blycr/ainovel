@@ -1,0 +1,28 @@
+# AI Novel Project Root Gitignore
+
+# Next.js Application
+classic_novels/node_modules/
+classic_novels/.next/
+classic_novels/out/
+classic_novels/build/
+classic_novels/next-env.d.ts
+classic_novels/.env*
+
+# Novel Data Folders
+红楼梦/
+三国演义/
+水浒传/
+西游记/
+四大名著/
+
+# Editor & System
+.trae/
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+*.swp
+*.log
+
+# Scripts
+classic_novels/run-*.ps1
