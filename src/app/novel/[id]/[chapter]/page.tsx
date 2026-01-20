@@ -1,9 +1,28 @@
-import { getChapterContent, NOVELS, getChapters } from '@/lib/novels';
+import { getChapterContent, NOVELS, getChapters, getNovels } from '@/lib/novels';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 interface PageProps {
     params: Promise<{ id: string; chapter: string }>;
+}
+
+export async function generateStaticParams() {
+    const novels = await getNovels();
+    const params = [];
+
+    // Pre-calculate paths for all chapters in all novels
+    for (const novel of novels) {
+        const chapters = await getChapters(novel.id);
+        if (chapters) {
+            for (const chapter of chapters) {
+                params.push({
+                    id: novel.id,
+                    chapter: chapter.id,
+                });
+            }
+        }
+    }
+    return params;
 }
 
 export default async function ChapterPage({ params }: PageProps) {

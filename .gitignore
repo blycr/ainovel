@@ -1,28 +1,63 @@
-# AI Novel Project Root Gitignore
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
-# Next.js Application
-classic_novels/node_modules/
-classic_novels/.next/
-classic_novels/out/
-classic_novels/build/
-classic_novels/next-env.d.ts
-classic_novels/.env*
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
 
-# Novel Data Folders
-红楼梦/
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+# Scripts
+run-*.ps1
+
+# Novel Data (If present in project root)
+.trae/
 三国演义/
+红楼梦/
 水浒传/
 西游记/
 四大名著/
 
-# Editor & System
-.trae/
-.vscode/
-.idea/
+# OS & Editors
 Thumbs.db
 Desktop.ini
+.vscode/
+.idea/
 *.swp
+*.swo
+
+# Logs
 *.log
 
-# Scripts
-classic_novels/run-*.ps1

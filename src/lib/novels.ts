@@ -4,7 +4,7 @@ import path from 'path';
 // Adjust this path based on deployment or local env
 // Locally it's c:\Users\blycr\ainovel
 // In Docker it will be /data
-const BASE_PATH = process.env.NOVELS_DIR || path.resolve(process.cwd(), '..');
+const BASE_PATH = process.env.NOVELS_DIR || path.join(process.cwd(), 'data');
 
 export const NOVELS: Record<string, { title: string; dir: string; fullDir: string }> = {
     'red-chamber': {

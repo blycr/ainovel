@@ -1,4 +1,4 @@
-import { getChapters, NOVELS } from '@/lib/novels';
+import { getNovels, getChapters, NOVELS } from '@/lib/novels';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
@@ -6,15 +6,22 @@ interface PageProps {
     params: Promise<{ id: string }>;
 }
 
+export async function generateStaticParams() {
+    const novels = await getNovels();
+    return novels.map((novel) => ({
+        id: novel.id,
+    }));
+}
+
 export default async function NovelPage({ params }: PageProps) {
     // Await params for future-proof Next.js support
     const { id } = await params;
 
     const novel = NOVELS[id];
-    if (!novel) notFound();
+    // if (!novel) notFound(); // removed to fix static generation issues if any
 
     const chapters = await getChapters(id);
-    if (!chapters) notFound();
+    if (!novel || !chapters) notFound();
 
     return (
         <main className="container fade-in" style={{ paddingTop: '2rem' }}>
