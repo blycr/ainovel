@@ -42,13 +42,12 @@ next-env.d.ts
 # Scripts
 run-*.ps1
 
-# Novel Data (If present in project root)
+
+# Novel Data
+# (Specific novel folders removed to allow checking in under data/ )
+
+# Editor & System
 .trae/
-三国演义/
-红楼梦/
-水浒传/
-西游记/
-四大名著/
 
 # OS & Editors
 Thumbs.db

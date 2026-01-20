@@ -13,7 +13,7 @@ export default async function Home() {
           <Link href={`/novel/${novel.id}`} key={novel.id} className="novel-card" style={{ animationDelay: `${index * 100}ms` }}>
             <div className="card-image-wrapper">
               <Image
-                src={`/images/${novel.id}.png`}
+                src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/images/${novel.id}.png`}
                 alt={novel.title}
                 fill
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"

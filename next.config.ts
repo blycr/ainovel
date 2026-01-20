@@ -6,6 +6,9 @@ const nextConfig: NextConfig = {
   output: 'export',
   // GitHub Pages basePath (must match repository name)
   basePath: '/ainovel',
+  env: {
+    NEXT_PUBLIC_BASE_PATH: '/ainovel',
+  },
   images: {
     unoptimized: true,
   },
